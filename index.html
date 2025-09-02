@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>自作ランダムクイズ</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #f4f4f4; }
+    .quiz-box { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 8px #aaa; }
+    button { margin-top: 10px; padding: 8px 16px; }
+  </style>
+</head>
+<body>
+  <div class="quiz-box">
+    <h2 id="question">ここに問題が出ます</h2>
+    <div id="choices"></div>
+    <button onclick="checkAnswer()">解答する</button>
+    <p id="result"></p>
+    <button onclick="nextQuestion()">次の問題</button>
+  </div>
+
+  <script>
+    const quizData = [
+      { q: "イギリスの首都は？", c: ["ロンドン", "パリ", "ベルリン"], a: 0 },
+      { q: "2 + 3 = ?", c: ["4", "5", "6"], a: 1 },
+      { q: "コンピュータで情報を処理する基本単位は？", c: ["ビット", "バイト", "ピクセル"], a: 0 },
+    ];
+
+    let currentQuiz;
+
+    function nextQuestion() {
+      document.getElementById("result").textContent = "";
+      currentQuiz = quizData[Math.floor(Math.random() * quizData.length)];
+      document.getElementById("question").textContent = currentQuiz.q;
+
+      const choicesDiv = document.getElementById("choices");
+      choicesDiv.innerHTML = "";
+      currentQuiz.c.forEach((choice, i) => {
+        choicesDiv.innerHTML += `<label><input type="radio" name="choice" value="${i}"> ${choice}</label><br>`;
+      });
+    }
+
+    function checkAnswer() {
+      const selected = document.querySelector('input[name="choice"]:checked');
+      if (!selected) {
+        alert("答えを選んでください！");
+        return;
+      }
+      const answer = parseInt(selected.value);
+      const result = (answer === currentQuiz.a) ? "正解！" : "不正解...";
+      document.getElementById("result").textContent = result;
+    }
+
+    // 最初の問題を表示
+    nextQuestion();
+  </script>
+</body>
+</html>
